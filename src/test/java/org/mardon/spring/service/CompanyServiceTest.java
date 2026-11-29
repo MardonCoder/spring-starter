@@ -37,7 +37,7 @@ class CompanyServiceTest {
         doReturn(Optional.of(new Company(COMPANY_ID, null, Collections.emptyMap()))).when(companyRepository).findById(COMPANY_ID);
 
         var actualResult = companyService.findById(COMPANY_ID);
-        var expectedResult = new CompanyReadDto(COMPANY_ID);
+        var expectedResult = new CompanyReadDto(COMPANY_ID, null);
 
         assertThat(actualResult).isPresent().get().isEqualTo(expectedResult);
 

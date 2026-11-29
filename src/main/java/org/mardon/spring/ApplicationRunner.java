@@ -13,7 +13,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 
 //@EntityScan(basePackages = "com.mardon и так далее") // путь для ручной записи сущностей
 @Slf4j
-@SpringBootApplication
+@SpringBootApplication(scanBasePackages = "org.mardon")
 @ConfigurationPropertiesScan
 public class ApplicationRunner {
 

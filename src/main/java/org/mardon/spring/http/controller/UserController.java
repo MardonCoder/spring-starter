@@ -19,7 +19,7 @@ public class UserController {
     @GetMapping
     public String findAll(Model model){
         model.addAttribute("users", userService.findAll());
-        return "user/users";
+        return "user/users"; //
     }
 
     @GetMapping("/{id}")
@@ -33,7 +33,7 @@ public class UserController {
     }
 
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
+//    @ResponseStatus(HttpStatus.CREATED)
     public String create(@ModelAttribute UserCreateEditDto user){
         return "redirect:/users/"+userService.create(user).getId();
     }

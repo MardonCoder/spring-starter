@@ -1,11 +1,13 @@
 package org.mardon.spring.dto;
 
 import lombok.Value;
+import lombok.experimental.FieldNameConstants;
 import org.mardon.spring.database.entity.Role;
 
 import java.time.LocalDate;
 
 @Value
+@FieldNameConstants
 public class UserCreateEditDto {
     String username;
     LocalDate birthDate;
@@ -13,6 +15,4 @@ public class UserCreateEditDto {
     String lastName;
     Role role;
     Integer companyId;
-
-
 }

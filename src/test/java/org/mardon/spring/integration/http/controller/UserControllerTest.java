@@ -40,6 +40,7 @@ class UserControllerTest extends IntegrationTestBase {
                 .param(UserCreateEditDto.Fields.lastName, "Тестов")
                 .param(UserCreateEditDto.Fields.role, Role.ADMIN.name())
                 .param(UserCreateEditDto.Fields.companyId, "1")
+                .param(UserCreateEditDto.Fields.birthDate, "2000-01-01")
         ).andExpectAll(
                 MockMvcResultMatchers.status().is3xxRedirection(),
                 redirectedUrlPattern("/users/{\\d+}")

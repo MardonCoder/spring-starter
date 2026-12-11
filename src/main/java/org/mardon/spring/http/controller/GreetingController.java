@@ -28,7 +28,7 @@ public class GreetingController {
                         HttpServletRequest request,
                         @ModelAttribute("userReadDto") UserReadDto userReadDto){
 
-//        model.addAttribute("user", new UserReadDto(1L, "Ivan"));
+        model.addAttribute("user", userReadDto); // дублирование, но для точки останова
         return "greeting/hello";
     }
 

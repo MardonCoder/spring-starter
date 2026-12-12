@@ -8,6 +8,7 @@ import org.mardon.spring.database.repository.CompanyRepository;
 import org.mardon.spring.database.repository.UserRepository;
 import org.mardon.spring.dto.CompanyReadDto;
 import org.mardon.spring.dto.UserCreateEditDto;
+import org.mardon.spring.dto.UserFilter;
 import org.mardon.spring.dto.UserReadDto;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
@@ -24,6 +25,10 @@ public class UserService {
     private final UserRepository userRepository;
     private final UserReadMapper userReadMapper;
     private final UserCreateEditMapper userCreateEditMapper;
+
+    public List<UserReadDto> findAll(UserFilter filter){
+        return userRepository.findAllByFilter(filter).stream().map(userReadMapper::map).toList();
+    }
 
     public List<UserReadDto> findAll(){
         return userRepository.findAll().stream().map(userReadMapper::map).toList();

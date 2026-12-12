@@ -3,6 +3,7 @@ package org.mardon.spring.http.controller;
 import lombok.RequiredArgsConstructor;
 import org.mardon.spring.database.entity.Role;
 import org.mardon.spring.dto.UserCreateEditDto;
+import org.mardon.spring.dto.UserFilter;
 import org.mardon.spring.service.CompanyService;
 import org.mardon.spring.service.UserService;
 import org.springframework.http.HttpStatus;
@@ -10,6 +11,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @RequestMapping("/users")
@@ -20,8 +22,8 @@ public class UserController {
     private final CompanyService companyService;
 
     @GetMapping
-    public String findAll(Model model){
-        model.addAttribute("users", userService.findAll());
+    public String findAll(Model model, UserFilter filter){
+        model.addAttribute("users", userService.findAll(filter));
         return "user/users"; //
     }
 
@@ -37,9 +39,20 @@ public class UserController {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
     }
 
+    @GetMapping("/registration")
+    public String registration(Model model, @ModelAttribute("user") UserCreateEditDto user){
+        model.addAttribute("user", user);
+        model.addAttribute("roles", Role.values());
+        model.addAttribute("companies", companyService.findAll());
+
+        return "user/registration";
+    }
+
     @PostMapping
 //    @ResponseStatus(HttpStatus.CREATED)
-    public String create(@ModelAttribute UserCreateEditDto user){
+    public String create(@ModelAttribute UserCreateEditDto user, RedirectAttributes redirectAttributes){
+//        redirectAttributes.addAttribute("username", user.getUsername());
+//        redirectAttributes.addFlashAttribute(user);
         return "redirect:/users/"+userService.create(user).getId();
     }
 

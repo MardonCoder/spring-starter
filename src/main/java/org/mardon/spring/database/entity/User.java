@@ -35,10 +35,10 @@ public class  User extends AuditingEntity<Long>{
     private LocalDate birthDate;
 
     @Column(name = "firstname")
-    private String firstName;
+    private String firstname;
 
     @Column(name = "lastname")
-    private String lastName;
+    private String lastname;
 
     @Enumerated(EnumType.STRING)
     private Role role;

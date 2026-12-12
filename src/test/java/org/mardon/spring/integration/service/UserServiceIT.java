@@ -1,21 +1,14 @@
 package org.mardon.spring.integration.service;
 
 import lombok.RequiredArgsConstructor;
-import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.mardon.mapper.UserCreateEditMapper;
-import org.mardon.mapper.UserReadMapper;
 import org.mardon.spring.database.entity.Role;
-import org.mardon.spring.database.entity.User;
 import org.mardon.spring.dto.UserCreateEditDto;
 import org.mardon.spring.dto.UserReadDto;
 import org.mardon.spring.integration.IntegrationTestBase;
-import org.mardon.spring.integration.annotation.IT;
 import org.mardon.spring.service.UserService;
 
 import java.time.LocalDate;
-import java.util.List;
-import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.*;
@@ -49,8 +42,8 @@ public class UserServiceIT extends IntegrationTestBase {
 
         UserReadDto userReadDto = userService.create(userDto);
         assertEquals(userReadDto.getUsername(), userDto.getUsername());
-        assertEquals(userReadDto.getFirstName(), userDto.getFirstName());
-        assertEquals(userReadDto.getLastName(), userDto.getLastName());
+        assertEquals(userReadDto.getFirstname(), userDto.getFirstname());
+        assertEquals(userReadDto.getLastname(), userDto.getLastname());
         assertEquals(userReadDto.getBirthDate(), userDto.getBirthDate());
         assertSame(userReadDto.getRole(), userDto.getRole());
         assertEquals(userReadDto.getCompany().id(), userDto.getCompanyId());
@@ -66,8 +59,8 @@ public class UserServiceIT extends IntegrationTestBase {
         assertTrue(actualResult.isPresent());
         actualResult.ifPresent(userReadDto -> {
             assertEquals(userReadDto.getUsername(), userDto.getUsername());
-            assertEquals(userReadDto.getFirstName(), userDto.getFirstName());
-            assertEquals(userReadDto.getLastName(), userDto.getLastName());
+            assertEquals(userReadDto.getFirstname(), userDto.getFirstname());
+            assertEquals(userReadDto.getLastname(), userDto.getLastname());
             assertEquals(userReadDto.getBirthDate(), userDto.getBirthDate());
             assertSame(userReadDto.getRole(), userDto.getRole());
             assertEquals(userReadDto.getCompany().id(), userDto.getCompanyId());

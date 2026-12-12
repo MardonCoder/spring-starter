@@ -11,10 +11,6 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-
-import static org.junit.jupiter.api.Assertions.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrlPattern;
 
 @AutoConfigureMockMvc
@@ -36,8 +32,8 @@ class UserControllerTest extends IntegrationTestBase {
     void create() throws Exception{
         mockMvc.perform(MockMvcRequestBuilders.post("/users")
                 .param(UserCreateEditDto.Fields.username, "test@it.com")
-                .param(UserCreateEditDto.Fields.firstName, "Test")
-                .param(UserCreateEditDto.Fields.lastName, "Тестов")
+                .param(UserCreateEditDto.Fields.firstname, "Test")
+                .param(UserCreateEditDto.Fields.lastname, "Тестов")
                 .param(UserCreateEditDto.Fields.role, Role.ADMIN.name())
                 .param(UserCreateEditDto.Fields.companyId, "1")
                 .param(UserCreateEditDto.Fields.birthDate, "2000-01-01")

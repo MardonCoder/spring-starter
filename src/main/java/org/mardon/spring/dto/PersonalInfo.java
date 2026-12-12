@@ -3,8 +3,8 @@ package org.mardon.spring.dto;
 import java.time.LocalDate;
 
 public record PersonalInfo(
-        String firstName,
-        String lastName,
+        String firstname,
+        String lastname,
         LocalDate birthDate
 ) {
 }

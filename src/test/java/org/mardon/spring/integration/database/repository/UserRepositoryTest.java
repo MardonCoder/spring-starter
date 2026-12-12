@@ -1,25 +1,16 @@
 package org.mardon.spring.integration.database.repository;
 
 import lombok.RequiredArgsConstructor;
-import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.mardon.spring.database.entity.Role;
-import org.mardon.spring.database.entity.User;
 import org.mardon.spring.database.repository.UserRepository;
-import org.mardon.spring.dto.PersonalInfo;
 import org.mardon.spring.dto.UserFilter;
 import org.mardon.spring.integration.IntegrationTestBase;
-import org.mardon.spring.integration.annotation.IT;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
-import org.springframework.test.annotation.Commit;
-import org.springframework.test.context.jdbc.Sql;
 
 import java.time.Instant;
 import java.time.LocalDate;
-import java.util.List;
-import java.util.Optional;
-import java.util.logging.Filter;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.*;
@@ -57,7 +48,7 @@ class UserRepositoryTest extends IntegrationTestBase {
     void checkCustomImplementation(){
         UserFilter filter = new UserFilter(null, "ov", LocalDate.now());
         var users = userRepository.findAllByFilter(filter);
-        assertThat(users).isNotEmpty().allMatch(u -> u.getLastName().contains("ov"));
+        assertThat(users).isNotEmpty().allMatch(u -> u.getLastname().contains("ov"));
     }
 
     @Test
@@ -81,7 +72,7 @@ class UserRepositoryTest extends IntegrationTestBase {
 
     @Test
     void checkFirstTop(){
-        var sortById = Sort.by("id").descending().and(Sort.by("firstName"));
+        var sortById = Sort.by("id").descending().and(Sort.by("firstname"));
         var allUsers = userRepository.findTop3ByBirthDateBefore(LocalDate.now(), sortById);
         assertThat(allUsers).hasSize(3);
         var topUser = userRepository.findTopByOrderByIdDesc();

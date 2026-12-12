@@ -6,12 +6,12 @@ import java.time.LocalDate;
 
 public interface PersonalInfo2 {
 
-    String getFirstName();
+    String getFirstname();
 
-    String getLastName();
+    String getLastname();
 
     LocalDate getBirthDate();
 
     @Value("#{target.firstname + ' ' + target.lastname}")
-    String getFullName();
+    String getFullname();
 }

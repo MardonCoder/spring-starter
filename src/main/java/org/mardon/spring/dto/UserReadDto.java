@@ -10,8 +10,8 @@ public class UserReadDto {
     Long id;
     String username;
     LocalDate birthDate;
-    String firstName;
-    String lastName;
+    String firstname;
+    String lastname;
     Role role;
     CompanyReadDto company;
 }

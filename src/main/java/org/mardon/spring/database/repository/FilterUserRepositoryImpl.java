@@ -1,24 +1,19 @@
 package org.mardon.spring.database.repository;
 
 import jakarta.persistence.EntityManager;
-import jakarta.persistence.criteria.CriteriaBuilder;
 import lombok.RequiredArgsConstructor;
 import org.jooq.Condition;
 import org.jooq.DSLContext;
 import org.jooq.impl.DSL;
 import org.mardon.generated.jooq.tables.Users;
-import org.mardon.spring.database.entity.Company;
 import org.mardon.spring.database.entity.Role;
 import org.mardon.spring.database.entity.User;
 import org.mardon.spring.dto.PersonalInfo;
 import org.mardon.spring.dto.UserFilter;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 
-import java.sql.ResultSet;
-import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.Collections;
 import java.util.List;
@@ -65,8 +60,8 @@ public class FilterUserRepositoryImpl implements FilterUserRepository {
         if (filter.lastname() != null) {
             condition = condition.and(Users.USERS.LASTNAME.contains(filter.lastname()));
         }
-        if (filter.birthdate() != null) {
-            condition = condition.and(Users.USERS.BIRTH_DATE.lessThan(filter.birthdate()));
+        if (filter.birthDate() != null) {
+            condition = condition.and(Users.USERS.BIRTH_DATE.lessThan(filter.birthDate()));
         }
 
         List<Long> ids = dslContext.select(Users.USERS.ID)
@@ -80,7 +75,7 @@ public class FilterUserRepositoryImpl implements FilterUserRepository {
         }
 
         return entityManager.createQuery(
-                        "SELECT u FROM User u WHERE u.id IN :ids ORDER BY u.firstName ASC", User.class)
+                        "SELECT u FROM User u WHERE u.id IN :ids ORDER BY u.firstname ASC", User.class)
                 .setParameter("ids", ids)
                 .getResultList();
     }

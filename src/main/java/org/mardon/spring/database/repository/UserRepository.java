@@ -31,7 +31,7 @@ public interface UserRepository extends
         RevisionRepository<User, Long, Integer> {
 
     @Query("select u from User u " +
-            "where u.firstName like %:firstname% and u.lastName like %:lastname%")
+            "where u.firstname like %:firstname% and u.lastname like %:lastname%")
     List<User> findAllBy(String firstname, String lastname);
 
     @Query(value = "SELECT u.* FROM users u WHERE u.username = :username",
@@ -53,7 +53,7 @@ public interface UserRepository extends
 //    @EntityGraph("User.company")
     @EntityGraph(attributePaths = {"company", "company.locales"})
     @Query(value = "select u from User u",
-            countQuery = "select count(distinct u.firstName) from User u")
+            countQuery = "select count(distinct u.firstname) from User u")
     Page<User> findAllBy(Pageable pageable);
 
 //    <T> List<T> findAllByCompanyId(Integer companyId, Class<T> clazz);

@@ -1,7 +1,9 @@
 package org.mardon.spring.http.controller;
 
 import lombok.RequiredArgsConstructor;
+import org.mardon.spring.database.entity.Role;
 import org.mardon.spring.dto.UserCreateEditDto;
+import org.mardon.spring.service.CompanyService;
 import org.mardon.spring.service.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
@@ -15,6 +17,7 @@ import org.springframework.web.server.ResponseStatusException;
 public class UserController {
 
     private final UserService userService;
+    private final CompanyService companyService;
 
     @GetMapping
     public String findAll(Model model){
@@ -26,7 +29,9 @@ public class UserController {
     public String findById(@PathVariable("id") Long id, Model model){
         return userService.findById(id)
                 .map(user ->{
-                    model.addAttribute("user", userService.findById(id));
+                    model.addAttribute("user", user);
+                    model.addAttribute("roles", Role.values());
+                    model.addAttribute("companies", companyService.findAll());
                     return "user/user";
                 })
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));

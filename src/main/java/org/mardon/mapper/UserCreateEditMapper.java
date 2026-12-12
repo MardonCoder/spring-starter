@@ -5,7 +5,6 @@ import org.mardon.spring.database.entity.Company;
 import org.mardon.spring.database.entity.User;
 import org.mardon.spring.database.repository.CompanyRepository;
 import org.mardon.spring.dto.UserCreateEditDto;
-import org.mardon.spring.dto.UserReadDto;
 import org.springframework.stereotype.Component;
 
 import java.util.Optional;
@@ -32,8 +31,8 @@ public class UserCreateEditMapper implements Mapper<UserCreateEditDto, User> {
 
     private void copy(UserCreateEditDto obj, User user) {
         user.setUsername(obj.getUsername());
-        user.setFirstName(obj.getFirstName());
-        user.setLastName(obj.getLastName());
+        user.setFirstname(obj.getFirstname());
+        user.setLastname(obj.getLastname());
         user.setBirthDate(obj.getBirthDate());
         user.setRole(obj.getRole());
         user.setCompany(getCompany(obj.getCompanyId()));

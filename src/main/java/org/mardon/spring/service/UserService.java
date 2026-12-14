@@ -1,6 +1,9 @@
 package org.mardon.spring.service;
 
 import lombok.RequiredArgsConstructor;
+import org.jooq.Condition;
+import org.jooq.impl.DSL;
+import org.mardon.generated.jooq.tables.Users;
 import org.mardon.mapper.UserCreateEditMapper;
 import org.mardon.mapper.UserReadMapper;
 import org.mardon.spring.database.entity.Company;
@@ -11,6 +14,8 @@ import org.mardon.spring.dto.UserCreateEditDto;
 import org.mardon.spring.dto.UserFilter;
 import org.mardon.spring.dto.UserReadDto;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -26,8 +31,20 @@ public class UserService {
     private final UserReadMapper userReadMapper;
     private final UserCreateEditMapper userCreateEditMapper;
 
-    public List<UserReadDto> findAll(UserFilter filter){
-        return userRepository.findAllByFilter(filter).stream().map(userReadMapper::map).toList();
+    public Page<UserReadDto> findAll(UserFilter filter, Pageable pageable){
+        Condition condition = DSL.noCondition();
+
+        if (filter.firstname() != null) {
+            condition = condition.and(Users.USERS.FIRSTNAME.containsIgnoreCase(filter.firstname()));
+        }
+        if (filter.lastname() != null) {
+            condition = condition.and(Users.USERS.LASTNAME.containsIgnoreCase(filter.lastname()));
+        }
+        if (filter.birthDate() != null) {
+            condition = condition.and(Users.USERS.BIRTH_DATE.lessThan(filter.birthDate()));
+        }
+
+        return userRepository.findAll(condition, pageable).map(userReadMapper::map);
     }
 
     public List<UserReadDto> findAll(){

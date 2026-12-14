@@ -2,10 +2,14 @@ package org.mardon.spring.http.controller;
 
 import lombok.RequiredArgsConstructor;
 import org.mardon.spring.database.entity.Role;
+import org.mardon.spring.dto.PageResponse;
 import org.mardon.spring.dto.UserCreateEditDto;
 import org.mardon.spring.dto.UserFilter;
+import org.mardon.spring.dto.UserReadDto;
 import org.mardon.spring.service.CompanyService;
 import org.mardon.spring.service.UserService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -22,8 +26,10 @@ public class UserController {
     private final CompanyService companyService;
 
     @GetMapping
-    public String findAll(Model model, UserFilter filter){
-        model.addAttribute("users", userService.findAll(filter));
+    public String findAll(Model model, UserFilter filter, Pageable pageable){
+        var page = userService.findAll(filter, pageable);
+        model.addAttribute("users", PageResponse.of(page));
+        model.addAttribute("filter", filter);
         return "user/users"; //
     }
 

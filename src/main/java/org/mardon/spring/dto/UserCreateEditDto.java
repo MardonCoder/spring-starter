@@ -7,11 +7,14 @@ import jakarta.validation.constraints.Size;
 import lombok.Value;
 import lombok.experimental.FieldNameConstants;
 import org.mardon.spring.database.entity.Role;
+import org.mardon.spring.validation.UserInfo;
+import org.mardon.spring.validation.group.CreateAction;
 
 import java.time.LocalDate;
 
 @Value
 @FieldNameConstants
+@UserInfo(groups = CreateAction.class)
 public class UserCreateEditDto {
     @Email
     String username;
@@ -20,11 +23,9 @@ public class UserCreateEditDto {
     @Past
     LocalDate birthDate;
 
-    @NotNull
     String firstname;
 
-    @NotNull
-            @Size(min = 3, max = 64)
+    @Size(min = 3, max = 64)
     String lastname;
 
     Role role;

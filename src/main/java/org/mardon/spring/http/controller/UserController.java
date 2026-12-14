@@ -1,6 +1,7 @@
 package org.mardon.spring.http.controller;
 
 import jakarta.validation.Valid;
+import jakarta.validation.groups.Default;
 import lombok.RequiredArgsConstructor;
 import org.mardon.spring.database.entity.Role;
 import org.mardon.spring.dto.PageResponse;
@@ -9,6 +10,8 @@ import org.mardon.spring.dto.UserFilter;
 import org.mardon.spring.dto.UserReadDto;
 import org.mardon.spring.service.CompanyService;
 import org.mardon.spring.service.UserService;
+import org.mardon.spring.validation.group.CreateAction;
+import org.mardon.spring.validation.group.UpdateAction;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -59,7 +62,7 @@ public class UserController {
 
     @PostMapping
 //    @ResponseStatus(HttpStatus.CREATED)
-    public String create(@ModelAttribute @Validated UserCreateEditDto user, BindingResult bindingResult,
+    public String create(@ModelAttribute @Validated({Default.class, CreateAction.class}) UserCreateEditDto user, BindingResult bindingResult,
                          RedirectAttributes redirectAttributes){
         if (bindingResult.hasErrors()){
             redirectAttributes.addFlashAttribute("user", user);
@@ -71,7 +74,7 @@ public class UserController {
 
 //    @PutMapping("/{id}")
     @PostMapping("/{id}/update")
-    public String update(@PathVariable("id") Long id, @ModelAttribute @Valid UserCreateEditDto user){
+    public String update(@PathVariable("id") Long id, @ModelAttribute @Validated({Default.class, UpdateAction.class}) UserCreateEditDto user){
         return userService.update(id, user)
                 .map(it -> "redirect:/users/{id}")
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));

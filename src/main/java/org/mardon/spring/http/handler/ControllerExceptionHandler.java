@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
 @Slf4j
-@ControllerAdvice
+@ControllerAdvice(basePackages = "org.mardon.spring.http.controller")
 public class ControllerExceptionHandler {
     @ExceptionHandler(Exception.class)
     public String handleException(Exception exception, HttpServletRequest request){

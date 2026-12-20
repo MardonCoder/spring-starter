@@ -4,6 +4,7 @@ springBoot = "4.1.1"
 springDependencyManagement = "1.1.7"
 freefairLombok = "9.8.2"
 jooqCodegen = "3.21.9"
+springdoc = "3.2.1"
 
 # Dependencies
 testcontainers = "2.0.5"
@@ -11,6 +12,7 @@ testcontainers = "2.0.5"
 [libraries]
 testcontainers-postgresql = { module = "org.testcontainers:testcontainers-postgresql", version.ref = "testcontainers" }
 testcontainers-junit-jupiter = { module = "org.testcontainers:testcontainers-junit-jupiter", version.ref = "testcontainers" }
+springdoc-openapi-starter-webmvc-ui = { module = "org.springdoc:springdoc-openapi-starter-webmvc-ui", version.ref = "springdoc" }
 
 [plugins]
 spring-boot = { id = "org.springframework.boot", version.ref = "springBoot" }

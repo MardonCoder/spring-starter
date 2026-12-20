@@ -23,6 +23,7 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-thymeleaf")
     implementation("org.springframework.boot:spring-boot-starter-validation")
 
+    implementation(libs.springdoc.openapi.starter.webmvc.ui)
     implementation("org.postgresql:postgresql")
     implementation("org.apache.tomcat.embed:tomcat-embed-jasper")
 
@@ -35,20 +36,6 @@ dependencies {
     testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
     testImplementation(libs.testcontainers.junit.jupiter)
     testImplementation(libs.testcontainers.postgresql)
-
-//    val springVersion = "7.0.9"
-//    val assertjVersion = "3.27.7"
-//    val jakartaAnnotationVersion = "3.0.0"
-
-//    testImplementation(platform("org.junit:junit-bom:6.0.0"))
-//    testImplementation("org.junit.jupiter:junit-jupiter")
-//    testImplementation("org.assertj:assertj-core:${assertjVersion}")
-//    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-
-    // not used because of dependency management
-//    implementation("org.springframework:spring-core:$springVersion")
-//    implementation("org.springframework:spring-context:$springVersion")
-//    implementation("jakarta.annotation:jakarta.annotation-api:$jakartaAnnotationVersion")
 }
 
 jooq {

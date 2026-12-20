@@ -9,6 +9,7 @@ import lombok.experimental.FieldNameConstants;
 import org.mardon.spring.database.entity.Role;
 import org.mardon.spring.validation.UserInfo;
 import org.mardon.spring.validation.group.CreateAction;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.time.LocalDate;
 
@@ -31,4 +32,6 @@ public class UserCreateEditDto {
     Role role;
 
     Integer companyId;
+
+    MultipartFile image;
 }

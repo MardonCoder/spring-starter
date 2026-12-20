@@ -23,7 +23,7 @@ import java.util.List;
 @Entity
 @Table(name = "users")
 @Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED)
-public class  User extends AuditingEntity<Long>{
+public class User extends AuditingEntity<Long>{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -34,11 +34,11 @@ public class  User extends AuditingEntity<Long>{
 
     private LocalDate birthDate;
 
-    @Column(name = "firstname")
     private String firstname;
 
-    @Column(name = "lastname")
     private String lastname;
+
+    private String image;
 
     @Enumerated(EnumType.STRING)
     private Role role;

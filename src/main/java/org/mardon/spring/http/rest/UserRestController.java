@@ -12,8 +12,10 @@ import org.mardon.spring.service.UserService;
 import org.mardon.spring.validation.group.CreateAction;
 import org.mardon.spring.validation.group.UpdateAction;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -49,16 +51,33 @@ public class UserRestController {
     }
 
     @PutMapping("/{id}")
-    public UserReadDto update(@PathVariable("id") Long id, @Validated({Default.class, UpdateAction.class}) @RequestBody UserCreateEditDto user){
+    public UserReadDto update(@PathVariable("id") Long id, @Validated({Default.class,
+            UpdateAction.class})@RequestBody UserCreateEditDto user){
         return userService.update(id, user)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable("id") Long id){
-        if (!userService.delete(id))
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+    public ResponseEntity<?> delete(@PathVariable("id") Long id){
+        return userService.delete(id)
+                ? ResponseEntity.noContent().build()
+                : ResponseEntity.notFound().build();
     }
 
+//    @GetMapping(value = "/{id}/avatar", produces = MediaType.APPLICATION_OCTET_STREAM_VALUE)
+//    public byte[] findAvatar(@PathVariable("id") Long id){
+//        return userService.findAvatar(id)
+//                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+//    }
+
+    @GetMapping(value = "/{id}/avatar")
+    public ResponseEntity<byte[]> findAvatar(@PathVariable("id") Long id){
+        return userService.findAvatar(id)
+                .map(content -> ResponseEntity.ok()
+                    .header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_OCTET_STREAM_VALUE)
+                    .contentLength(content.length)
+                    .body(content))
+                .orElseGet(ResponseEntity.notFound()::build);
+    }
 }

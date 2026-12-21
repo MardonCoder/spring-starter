@@ -8,6 +8,7 @@ import org.mardon.generated.jooq.tables.Users;
 import org.mardon.mapper.UserCreateEditMapper;
 import org.mardon.mapper.UserReadMapper;
 import org.mardon.spring.database.entity.Company;
+import org.mardon.spring.database.entity.User;
 import org.mardon.spring.database.repository.CompanyRepository;
 import org.mardon.spring.database.repository.UserRepository;
 import org.mardon.spring.dto.CompanyReadDto;
@@ -19,6 +20,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
@@ -56,6 +58,13 @@ public class UserService {
 
     public Optional<UserReadDto> findById(Long id){
         return userRepository.findById(id).map(userReadMapper::map);
+    }
+
+    public Optional<byte[]> findAvatar(Long id){
+        return userRepository.findById(id)
+                .map(User::getImage)
+                .filter(StringUtils::hasText)
+                .flatMap(imageService::get);
     }
 
     @Transactional

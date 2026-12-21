@@ -18,7 +18,7 @@ public class UserReadMapper  implements Mapper<User, UserReadDto> {
         var company = Optional.ofNullable(obj.getCompany()).map(companyReadMapper::map).orElse(null);
         return new UserReadDto(
                 obj.getId(), obj.getUsername(), obj.getBirthDate(), obj.getFirstname(), obj.getLastname(),
-                obj.getRole(), company
+                obj.getImage(), obj.getRole(), company
         );
     }
 }

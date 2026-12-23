@@ -1,9 +1,6 @@
 package org.mardon.spring.dto;
 
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Past;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 import lombok.Value;
 import lombok.experimental.FieldNameConstants;
 import org.mardon.spring.database.entity.Role;
@@ -19,6 +16,9 @@ import java.time.LocalDate;
 public class UserCreateEditDto {
     @Email
     String username;
+
+    @NotBlank(groups = CreateAction.class)
+    String rawPassword;
 
 //    @DateTimeFormat(pattern = "yyyy-MM-dd")
     @Past

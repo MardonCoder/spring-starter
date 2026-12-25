@@ -30,6 +30,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
+// UserDetailsService берёт роль пользователя из бд автоматически
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)

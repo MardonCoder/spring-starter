@@ -17,6 +17,8 @@ import org.mardon.spring.validation.group.UpdateAction;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PostAuthorize;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -43,6 +45,8 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAuthority('ADMIN')")
+//    @PostAuthorize("returnObject")
     public String findById(@PathVariable("id") Long id, Model model){
         return userService.findById(id)
                 .map(user ->{
@@ -64,7 +68,6 @@ public class UserController {
     }
 
     @PostMapping
-//    @ResponseStatus(HttpStatus.CREATED)
     public String create(@ModelAttribute @Validated({Default.class, CreateAction.class}) UserCreateEditDto user, BindingResult bindingResult,
                          RedirectAttributes redirectAttributes){
         if (bindingResult.hasErrors()){
@@ -76,7 +79,6 @@ public class UserController {
         return "redirect:/login";
     }
 
-//    @PutMapping("/{id}")
     @PostMapping("/{id}/update")
     public String update(@PathVariable("id") Long id, @ModelAttribute @Validated({Default.class, UpdateAction.class}) UserCreateEditDto user){
         return userService.update(id, user)

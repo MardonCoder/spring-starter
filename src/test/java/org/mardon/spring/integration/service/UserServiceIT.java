@@ -7,6 +7,7 @@ import org.mardon.spring.dto.UserCreateEditDto;
 import org.mardon.spring.dto.UserReadDto;
 import org.mardon.spring.integration.IntegrationTestBase;
 import org.mardon.spring.service.UserService;
+import org.springframework.mock.web.MockMultipartFile;
 
 import java.time.LocalDate;
 
@@ -37,7 +38,14 @@ public class UserServiceIT extends IntegrationTestBase {
     @Test
     void createTest(){
         UserCreateEditDto userDto = new UserCreateEditDto(
-                "Test@gmail.com", LocalDate.now(), "TestFN", "TestLN", Role.USER, COMPANY_1
+                "Test@gmail.com",
+                "test",
+                LocalDate.now(),
+                "TestFN",
+                "TestLN",
+                Role.USER,
+                COMPANY_1,
+                new MockMultipartFile("test", new byte[0])
         );
 
         UserReadDto userReadDto = userService.create(userDto);
@@ -52,7 +60,14 @@ public class UserServiceIT extends IntegrationTestBase {
     @Test
     void updateTest(){
         UserCreateEditDto userDto = new UserCreateEditDto(
-                "Test@gmail.com", LocalDate.now(), "TestFN", "TestLN", Role.USER, COMPANY_1
+                "Test@gmail.com",
+                "test",
+                LocalDate.now(),
+                "TestFN",
+                "TestLN",
+                Role.USER, COMPANY_1,
+                new MockMultipartFile("test", new byte[0])
+
         );
         var actualResult = userService.update(USER_1, userDto);
 

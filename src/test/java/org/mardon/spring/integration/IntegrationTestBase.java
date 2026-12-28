@@ -2,6 +2,7 @@ package org.mardon.spring.integration;
 
 import org.junit.jupiter.api.BeforeAll;
 import org.mardon.spring.integration.annotation.IT;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.context.jdbc.Sql;
@@ -22,6 +23,7 @@ import org.springframework.boot.testcontainers.service.connection.ServiceConnect
 })
 @IT
 @Transactional
+@WithMockUser(username = "test@gmail.com", password = "test", authorities = {"ADMIN", "USER"})
 public abstract class IntegrationTestBase {
     // излишно в новых версиях
 //    private static final PostgreSQLContainer container = new PostgreSQLContainer("postgres:18.6-alpine");

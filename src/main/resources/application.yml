@@ -57,6 +57,16 @@ spring:
     format:
       date: iso
 
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${OAUTH2_GOOGLE_CLIENT_ID}
+            client-secret: ${OAUTH2_GOOGLE_CLIENT_SECRET}
+            redirect-uri: http://localhost:8080/login/oauth2/code/google
+            scope: openid,email,profile
+
   output:
     ansi:
       enabled: always

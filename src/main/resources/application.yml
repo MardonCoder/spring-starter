@@ -71,6 +71,11 @@ spring:
     ansi:
       enabled: always
 
+  messages:
+    basename: messages
+    # если нужно отключить дефолтную локаль из устройства
+    fallback-to-system-locale: false
+
 springdoc:
   swagger-ui:
     oauth:
